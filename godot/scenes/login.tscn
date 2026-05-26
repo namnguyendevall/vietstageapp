@@ -1,0 +1,345 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/login.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/PlayfairDisplay-VariableFont_wght.ttf" id="2"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Bold.ttf" id="3"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Regular.ttf" id="4"]
+[ext_resource type="Texture2D" path="res://images/main_menu_bg.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.082, 0.059, 0.047, 0.88)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.3)
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 64
+
+[sub_resource type="StyleBoxFlat" id="input_n"]
+bg_color = Color(0.12, 0.09, 0.075, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.2)
+content_margin_left = 24.0
+content_margin_right = 24.0
+
+[sub_resource type="StyleBoxFlat" id="input_f"]
+bg_color = Color(0.14, 0.11, 0.09, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.914, 0.757, 0.463, 0.85)
+content_margin_left = 24.0
+content_margin_right = 24.0
+
+[sub_resource type="StyleBoxFlat" id="btn_login"]
+bg_color = Color(0.561, 0.118, 0.157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.561, 0.118, 0.157, 0.4)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="btn_login_h"]
+bg_color = Color(0.71, 0.16, 0.16, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.71, 0.16, 0.16, 0.55)
+shadow_size = 32
+
+[sub_resource type="StyleBoxFlat" id="btn_google"]
+bg_color = Color(0.12, 0.09, 0.075, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="err_sbox"]
+bg_color = Color(0.6, 0.05, 0.08, 0.35)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.3, 0.3, 0.6)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxLine" id="divider"]
+color = Color(0.914, 0.757, 0.463, 0.2)
+thickness = 2
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.063, 0.027, 0.02, 0.72)
+
+[node name="Card" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -540.0
+offset_right = 400.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="TitleLbl" type="Label" parent="Card"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 28.0
+offset_right = 350.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 54
+text = "VietStage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLbl" type="Label" parent="Card"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 92.0
+offset_right = 350.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.45)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 20
+text = "ÂM NHẠC TRUYỀN THỐNG VIỆT NAM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="Panel" parent="Card"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 136.0
+offset_right = 350.0
+offset_bottom = 138.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("divider")
+
+[node name="ErrPanel" type="Panel" parent="Card"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 148.0
+offset_right = 350.0
+offset_bottom = 198.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("err_sbox")
+
+[node name="ErrLbl" type="Label" parent="Card/ErrPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 20
+text = "Sai tên đăng nhập hoặc mật khẩu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmailLbl" type="Label" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 205.0
+offset_right = 750.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.8)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 22
+text = "EMAIL / TÊN ĐĂNG NHẬP"
+vertical_alignment = 1
+
+[node name="EmailIn" type="LineEdit" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 260.0
+offset_right = 750.0
+offset_bottom = 345.0
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_colors/placeholder_color = Color(0.5, 0.42, 0.36, 1)
+theme_override_colors/caret_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_colors/selection_color = Color(0.914, 0.757, 0.463, 0.3)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("input_n")
+theme_override_styles/focus = SubResource("input_f")
+placeholder_text = "Nhập email hoặc tên tài khoản..."
+
+[node name="PwdLbl" type="Label" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 360.0
+offset_right = 750.0
+offset_bottom = 405.0
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.8)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 22
+text = "MẬT KHẨU"
+vertical_alignment = 1
+
+[node name="PwdIn" type="LineEdit" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 415.0
+offset_right = 750.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_colors/placeholder_color = Color(0.5, 0.42, 0.36, 1)
+theme_override_colors/caret_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_colors/selection_color = Color(0.914, 0.757, 0.463, 0.3)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("input_n")
+theme_override_styles/focus = SubResource("input_f")
+placeholder_text = "Nhập mật khẩu..."
+secret = true
+
+[node name="LoginBtn" type="Button" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 530.0
+offset_right = 750.0
+offset_bottom = 626.0
+theme_override_colors/font_color = Color(0.98, 0.93, 0.85, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("btn_login")
+theme_override_styles/hover = SubResource("btn_login_h")
+theme_override_styles/pressed = SubResource("btn_login_h")
+text = "ĐĂNG NHẬP"
+
+[node name="OrLbl" type="Label" parent="Card"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 650.0
+offset_right = 350.0
+offset_bottom = 685.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.3)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 20
+text = "─── HOẶC ───"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoogleBtn" type="Button" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 705.0
+offset_right = 750.0
+offset_bottom = 790.0
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.85)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("btn_google")
+text = "G   Tiếp tục với Google"
+
+[node name="GuestBtn" type="Button" parent="Card"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 810.0
+offset_right = 750.0
+offset_bottom = 870.0
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.5)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 24
+flat = true
+text = "Chơi với tư cách khách"
+
+[node name="RegLbl" type="Label" parent="Card"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -350.0
+offset_top = 895.0
+offset_right = 350.0
+offset_bottom = 935.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.35)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 22
+text = "Chưa có tài khoản? Đăng ký ngay"
+horizontal_alignment = 1
+vertical_alignment = 1

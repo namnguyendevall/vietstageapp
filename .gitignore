@@ -1,0 +1,33 @@
+# Godot 4+ specific ignores
+godot/.godot/
+godot/export_presets.cfg
+godot/*.translation
+
+# Log files
+*.log
+godot_stderr.log
+godot_stdout.log
+
+# C++ Extension / Build
+cpp/.scons_classes.json
+cpp/.sconsign.dblite
+cpp/bin/
+cpp/obj/
+godot/bin/*.exp
+godot/bin/*.lib
+godot/bin/*.pdb
+
+# Python
+__pycache__/
+*.pyc
+
+# IDEs and Tools
+.vscode/
+.idea/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Scratch and other folders
+scratch/

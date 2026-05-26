@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+import os
+import sys
+
+# Đường dẫn tương đối đến thư mục godot-cpp
+godot_cpp_path = "../godot-cpp"
+
+# Gọi SConscript của thư viện godot-cpp để lấy môi trường build được cấu hình sẵn
+env = SConscript(os.path.join(godot_cpp_path, "SConstruct"))
+
+# Thêm thư mục nguồn của chúng ta vào include path
+env.Append(CPPPATH=["src"])
+
+# Quét tất cả các file .cpp trong thư mục src/
+sources = Glob("src/*.cpp")
+
+# Biên dịch thư viện động (.dll/.so/.dylib) và lưu vào thư mục godot/bin/
+# Tên thư viện sẽ tự động gắn hậu tố phù hợp (ví dụ: libvietstage.windows.template_debug.x86_64.dll)
+target_path = "../godot/bin/libvietstage"
+library = env.SharedLibrary(
+    target=target_path,
+    source=sources
+)
+
+Default(library)

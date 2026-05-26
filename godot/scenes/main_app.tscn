@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_app.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Bold.ttf" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="nav"]
+bg_color = Color(0.063, 0.051, 0.043, 0.98)
+border_width_top = 3
+border_color = Color(0.914, 0.757, 0.463, 0.25)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 24
+
+[node name="MainApp" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.051, 0.043, 0.039, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Content" type="Control" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Nav" type="Panel" parent="Layout"]
+custom_minimum_size = Vector2(0, 125) # Taller bottom nav bar
+layout_mode = 2
+theme_override_styles/panel = SubResource("nav")
+
+[node name="NavRow" type="HBoxContainer" parent="Layout/Nav"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="BtnHome" type="Button" parent="Layout/Nav/NavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "⊞
+Học Viện"
+
+[node name="BtnInstrument" type="Button" parent="Layout/Nav/NavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "♪
+Nhạc Cụ"
+
+[node name="BtnPractice" type="Button" parent="Layout/Nav/NavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "◉
+Luyện Tập"
+
+[node name="BtnSocial" type="Button" parent="Layout/Nav/NavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "🏆
+Xã Hội"

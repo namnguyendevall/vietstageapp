@@ -1,0 +1,236 @@
+[gd_scene load_steps=7 format=3 uid="uid://df4qxwvx6x7m"]
+
+[ext_resource type="Script" path="res://scripts/profile.gd" id="1_profile"]
+[ext_resource type="Texture2D" uid="uid://bgmenu" path="res://images/main_menu_bg.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.180392, 0.0117647, 0.0117647, 0.94)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 20
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.0431373, 0.227451, 0.133333, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.0862745, 0.364706, 0.219608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.843137, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.027451, 0.14902, 0.0862745, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.666667, 0.54902, 0.172549, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Profile" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_profile")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -450.0
+offset_right = 380.0
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 45.0
+offset_right = 280.0
+offset_bottom = 105.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_font_sizes/font_size = 40
+text = "HỒ SƠ NGƯỜI CHƠI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -320.0
+offset_right = 300.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="HeaderInfo" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="UsernameLabel" type="Label" parent="Panel/VBoxContainer/HeaderInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "Username"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Panel/VBoxContainer/HeaderInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 18
+text = "Trạng thái: ĐÃ ĐĂNG NHẬP"
+horizontal_alignment = 1
+
+[node name="HSHeader" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.686275, 0.215686, 1)
+theme_override_font_sizes/font_size = 24
+text = "🏆 KỶ LỤC ĐẠT ĐƯỢC"
+
+[node name="StatsGrid" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreRhythm" type="Label" parent="Panel/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Rhythm Match: 0 điểm"
+
+[node name="ScoreQuiz" type="Label" parent="Panel/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Note Recognition Quiz: 0 điểm"
+
+[node name="ScoreMelody" type="Label" parent="Panel/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Melody Completion: 0 điểm"
+
+[node name="StarsHeader" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.686275, 0.215686, 1)
+theme_override_font_sizes/font_size = 24
+text = "⭐ TIẾN TRÌNH BÀI HỌC"
+
+[node name="StarsGrid" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StarL1" type="Label" parent="Panel/VBoxContainer/StarsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bài học 1 (Đàn Bầu): ☆☆☆"
+
+[node name="StarL2" type="Label" parent="Panel/VBoxContainer/StarsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bài học 2 (Đàn Tranh): ☆☆☆"
+
+[node name="StarL3" type="Label" parent="Panel/VBoxContainer/StarsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bài học 3 (Sáo Trúc): ☆☆☆"
+
+[node name="StarL4" type="Label" parent="Panel/VBoxContainer/StarsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bài học 4 (Trống Chầu): ☆☆☆"
+
+[node name="LogoutButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "ĐĂNG XUẤT"
+
+[node name="BackButton" type="Button" parent="Panel"]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 110.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "◄"
+
+[connection signal="pressed" from="Panel/VBoxContainer/LogoutButton" to="." method="_on_logout_button_pressed"]
+[connection signal="pressed" from="Panel/BackButton" to="." method="_on_back_button_pressed"]

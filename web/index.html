@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>VietStage - Immerse in Tradition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary":              "#e9c176",
+            "secondary-fixed-dim":    "#e9c176",
+            "on-background":          "#f7ddd6",
+            "on-surface":             "#f7ddd6",
+            "background":             "#1d100d",
+            "surface":                "#1d100d",
+            "surface-container":      "#2a1c18",
+            "surface-container-high": "#352722",
+            "outline-variant":        "#58413f",
+            "primary":                "#ffb3ac",
+            "tertiary":               "#aacec7",
+          },
+          fontFamily: {
+            "display": ["Noto Serif", "serif"],
+            "body":    ["Be Vietnam Pro", "sans-serif"],
+          },
+          fontSize: {
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "title-md":   ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "label-sm":   ["12px", { lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "700" }],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes float {
+      0%   { transform: translateY(0px) rotate(0deg);    opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { text-shadow: 0 0 10px rgba(233,193,118,0.2); opacity: 0.7; }
+      50%       { text-shadow: 0 0 30px rgba(233,193,118,0.9); opacity: 1; }
+    }
+
+    @keyframes god-rays {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50%       { opacity: 0.35; transform: scale(1.12); }
+    }
+
+    @keyframes drum-breathe {
+      0%, 100% { filter: drop-shadow(0 0 24px rgba(233,193,118,0.25)); transform: scale(1); }
+      50%       { filter: drop-shadow(0 0 48px rgba(233,193,118,0.45)); transform: scale(1.02); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes line-grow {
+      from { height: 3rem; }
+      to   { height: 4rem; }
+    }
+
+    .silk-particle {
+      position: absolute;
+      background: linear-gradient(to right, transparent, rgba(233,193,118,0.4), transparent);
+      height: 2px;
+      width: 50px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .drum-anim {
+      animation: drum-breathe 5s ease-in-out infinite;
+    }
+
+    .bg-imperial {
+      background: radial-gradient(ellipse at 60% 30%, #3d2318 0%, #1d100d 60%, #0d0704 100%);
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Be Vietnam Pro", sans-serif;
+    }
+
+    .animate-fade-up {
+      animation: fade-up 0.8s ease forwards;
+    }
+
+    .animate-fade-up-delay {
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.3s forwards;
+    }
+
+    .animate-fade-up-delay2 {
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.6s forwards;
+    }
+
+    .main-transition {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background overflow-hidden select-none">
+
+  <!-- ── Atmospheric Layer ── -->
+  <div class="fixed inset-0 z-0 bg-imperial overflow-hidden pointer-events-none">
+    <!-- God Ray blur orb -->
+    <div class="absolute -top-1/4 -right-1/4 w-[80vw] h-[80vw] bg-secondary/5 rounded-full blur-[120px] animate-[god-rays_8s_ease-in-out_infinite]"></div>
+    <div class="absolute bottom-0 left-0 w-[60vw] h-[60vw] bg-primary/3 rounded-full blur-[100px] animate-[god-rays_12s_ease-in-out_3s_infinite]"></div>
+    <!-- Particle canvas -->
+    <div class="absolute inset-0" id="particle-canvas"></div>
+    <!-- Subtle diagonal lines overlay -->
+    <div class="absolute inset-0 opacity-[0.025]"
+         style="background-image: repeating-linear-gradient(45deg, #e9c176 0px, #e9c176 1px, transparent 1px, transparent 60px);">
+    </div>
+  </div>
+
+  <!-- ── Main Stage ── -->
+  <main id="main-stage" class="relative z-10 flex flex-col items-center justify-between min-h-screen px-6 py-20 md:py-32 main-transition">
+
+    <!-- Top: star icon -->
+    <div class="flex flex-col items-center gap-3 animate-fade-up">
+      <span class="material-symbols-outlined text-secondary/40 text-5xl" style="font-variation-settings:'FILL' 1">auto_awesome</span>
+      <p class="font-body text-label-sm text-secondary/30 tracking-[0.25em] uppercase">Imperial Collection</p>
+    </div>
+
+    <!-- Center: Drum + Logo -->
+    <div class="flex flex-col items-center gap-10 cursor-pointer group animate-fade-up-delay" onclick="handleStart()">
+
+      <!-- Drum -->
+      <div class="relative w-56 h-56 md:w-72 md:h-72 flex items-center justify-center">
+        <!-- Glow rings -->
+        <div class="absolute inset-0 rounded-full bg-secondary/10 blur-3xl group-hover:bg-secondary/22 transition-all duration-700"></div>
+        <div class="absolute inset-4 rounded-full border border-secondary/10 group-hover:border-secondary/25 transition-all duration-700"></div>
+        <div class="absolute inset-8 rounded-full border border-secondary/5 group-hover:border-secondary/15 transition-all duration-700"></div>
+
+        <!-- Drum image -->
+        <img
+          src="assets/drum.png"
+          alt="Trong dong Don Son - Vietnamese Bronze Drum"
+          class="w-full h-full object-contain drum-anim group-hover:scale-105 transition-transform duration-700 ease-out z-10 relative"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <!-- Fallback if image fails -->
+        <div class="hidden w-full h-full rounded-full border-2 border-secondary/30 items-center justify-center text-secondary/50 text-6xl font-display z-10">
+          ☯
+        </div>
+      </div>
+
+      <!-- Logo text -->
+      <div class="text-center space-y-3">
+        <h1 class="font-display text-display-lg md:text-[64px] tracking-[0.18em] text-secondary"
+            style="text-shadow: 0 0 40px rgba(233,193,116,0.4), 0 0 80px rgba(233,193,116,0.15);">
+          VietStage
+        </h1>
+        <p class="font-body text-title-md text-secondary/55 tracking-[0.35em] uppercase">
+          The Art of Tradition
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom: CTA -->
+    <div class="flex flex-col items-center gap-6 animate-fade-up-delay2">
+
+      <button
+        onclick="handleStart()"
+        class="group relative flex flex-col items-center gap-3 transition-transform active:scale-95 duration-150 focus:outline-none"
+      >
+        <span class="font-body text-label-sm text-secondary tracking-[0.35em] animate-[pulse-gold_3s_ease-in-out_infinite]">
+          TAP TO START
+        </span>
+        <div class="w-px h-12 bg-gradient-to-b from-secondary to-transparent opacity-40 group-hover:h-16 transition-all duration-500"></div>
+      </button>
+
+      <!-- Version meta -->
+      <div class="flex gap-4 items-center opacity-25">
+        <span class="font-body text-label-sm">VERSION 2.4.0</span>
+        <div class="w-1 h-1 bg-secondary rounded-full"></div>
+        <span class="font-body text-label-sm uppercase">VietStage</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // ── Silk Particles ──
+    function createParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'silk-particle';
+        const x        = Math.random() * 100;
+        const delay    = Math.random() * 12;
+        const duration = 12 + Math.random() * 18;
+        const rot      = Math.random() * 360;
+        p.style.cssText = `
+          left: ${x}%;
+          top: 105%;
+          animation: float ${duration}s linear ${delay}s infinite;
+          transform: rotate(${rot}deg);
+          width: ${30 + Math.random() * 50}px;
+          opacity: ${0.3 + Math.random() * 0.4};
+        `;
+        canvas.appendChild(p);
+      }
+    }
+
+    // ── Navigation ──
+    function handleStart() {
+      const main = document.getElementById('main-stage');
+      main.style.opacity = '0';
+      main.style.transform = 'scale(1.06)';
+      setTimeout(() => {
+        window.location.href = 'pages/login.html';
+      }, 700);
+    }
+
+    // ── Key shortcut ──
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') handleStart();
+    });
+
+    window.addEventListener('load', createParticles);
+  </script>
+</body>
+</html>

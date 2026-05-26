@@ -1,0 +1,1401 @@
+[gd_scene load_steps=47 format=3 uid="uid://c3kwf8uxcpx6s"]
+
+[ext_resource type="Script" path="res://scripts/practice_hud_3d.gd" id="1_hud3d"]
+[ext_resource type="Texture2D" path="res://assets/instruments/dan_tranh.png" id="tex_dan_tranh"]
+[ext_resource type="Texture2D" path="res://assets/instruments/dan_bau.png" id="tex_dan_bau"]
+[ext_resource type="Texture2D" path="res://assets/instruments/sao_truc.png" id="tex_sao_truc"]
+[ext_resource type="Texture2D" path="res://assets/instruments/trong_chau.png" id="tex_trong_chau"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.0470588, 0.0352941, 0.121569, 1)
+sky = SubResource("Sky_env")
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_strength = 1.2
+glow_bloom = 0.15
+glow_blend_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.196078, 0.117647, 0.0784314, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(6, 0.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.929412, 0.839216, 0.694118, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(6, 4, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lantern"]
+albedo_color = Color(1, 0.270588, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.270588, 0, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lantern"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.0431373, 0.227451, 0.133333, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+top_radius = 0.35
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(1, 0.827451, 0.713726, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nonla"]
+albedo_color = Color(0.960784, 0.870588, 0.588235, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nonla"]
+top_radius = 0.01
+bottom_radius = 0.55
+height = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arm"]
+albedo_color = Color(0.027451, 0.14902, 0.0862745, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.15, 0.6, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tranh"]
+albedo_color = Color(0.352941, 0.215686, 0.117647, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_tranh"]
+size = Vector3(1.3, 0.08, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bau_stick"]
+albedo_color = Color(0.85, 0.85, 0.85, 1)
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bau_stick"]
+top_radius = 0.02
+bottom_radius = 0.03
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gourd"]
+albedo_color = Color(0.9, 0.6, 0.1, 1)
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_gourd"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sao"]
+albedo_color = Color(0.2, 0.9, 0.2, 1)
+emission_enabled = true
+emission = Color(0.1, 0.6, 0.1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sao"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trong"]
+albedo_color = Color(0.8, 0.1, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trong"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trong_skin"]
+albedo_color = Color(0.95, 0.9, 0.75, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trong_skin"]
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.02
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_char"]
+size = Vector3(1.6, 2.2, 1.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.207843, 0.0117647, 0.0117647, 1)
+border_width_bottom = 5
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_btn"]
+bg_color = Color(0.0431373, 0.227451, 0.133333, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back_btn_hover"]
+bg_color = Color(0.0862745, 0.364706, 0.219608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.843137, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_panel"]
+bg_color = Color(0.12, 0.01, 0.01, 0.85)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.129412, 0.00784314, 0.00784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.0862745, 0.364706, 0.219608, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pad_normal"]
+bg_color = Color(0.0431373, 0.227451, 0.133333, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hole_closed"]
+bg_color = Color(0.06, 0.04, 0.02, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.4, 0.3, 0.1, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 8
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hole_open"]
+bg_color = Color(0.2, 0.6, 0.3, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+shadow_color = Color(0.2, 0.8, 0.3, 0.4)
+shadow_size = 10
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flute_body"]
+bg_color = Color(0.32, 0.28, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.48, 0.2, 1)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_right = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pad_pressed"]
+bg_color = Color(0.831373, 0.686275, 0.215686, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_string_line"]
+bg_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_transparent_string"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jade_seal"]
+bg_color = Color(0.0431373, 0.227451, 0.133333, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drum_skin"]
+bg_color = Color(0.929412, 0.839216, 0.694118, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 160
+corner_radius_top_right = 160
+corner_radius_bottom_right = 160
+corner_radius_bottom_left = 160
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drum_rim"]
+bg_color = Color(0.207843, 0.0117647, 0.0117647, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.831373, 0.686275, 0.215686, 1)
+corner_radius_top_left = 240
+corner_radius_top_right = 240
+corner_radius_bottom_right = 240
+corner_radius_bottom_left = 240
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
+albedo_color = Color(0.207843, 0.0117647, 0.0117647, 1)
+roughness = 0.25
+metallic = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_table"]
+size = Vector3(2.4, 0.7, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_string"]
+albedo_color = Color(0.968627, 0.921569, 0.698039, 1)
+emission_enabled = true
+emission = Color(0.831373, 0.686275, 0.215686, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_string"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 1.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hole_closed"]
+albedo_color = Color(0.207843, 0.0117647, 0.0117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hole_open"]
+albedo_color = Color(0.0862745, 0.364706, 0.219608, 1)
+emission_enabled = true
+emission = Color(0.0862745, 0.364706, 0.219608, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hole"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.005
+
+[node name="PracticeHUD3D" type="Node3D"]
+script = ExtResource("1_hud3d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 4, 0)
+light_color = Color(0.960784, 0.901961, 0.819608, 1)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="LanternLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.5, -1.8)
+light_color = Color(1, 0.4, 0.1, 1)
+light_energy = 3.0
+omni_range = 5.0
+omni_attenuation = 1.5
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 1.45, 1.8)
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_floor")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="WallBack" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3)
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="Lantern" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.0, -2.0)
+material_override = SubResource("StandardMaterial3D_lantern")
+mesh = SubResource("CylinderMesh_lantern")
+
+[node name="Character" type="Node3D" parent="."]
+
+[node name="Table" type="MeshInstance3D" parent="Character"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.5)
+material_override = SubResource("StandardMaterial3D_table")
+mesh = SubResource("BoxMesh_table")
+
+[node name="CharacterArea" type="Area3D" parent="Character"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Character/CharacterArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.5)
+shape = SubResource("BoxShape3D_char")
+
+[node name="Instruments" type="Node3D" parent="Character"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.5)
+
+[node name="DanTranh" type="MeshInstance3D" parent="Character/Instruments"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.04, 0.0)
+material_override = SubResource("StandardMaterial3D_tranh")
+mesh = SubResource("BoxMesh_tranh")
+
+[node name="StringC4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, -0.12)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringD4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, -0.08)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringE4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, -0.05)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringF4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, -0.02)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringG4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, 0.01)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringA4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, 0.04)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringB4" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, 0.08)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="StringC5" type="MeshInstance3D" parent="Character/Instruments/DanTranh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, 0.12)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="DanBau" type="Node3D" parent="Character/Instruments"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.04, 0.0)
+
+[node name="Base" type="MeshInstance3D" parent="Character/Instruments/DanBau"]
+material_override = SubResource("StandardMaterial3D_tranh")
+mesh = SubResource("BoxMesh_tranh")
+
+[node name="Stick" type="MeshInstance3D" parent="Character/Instruments/DanBau"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.5, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_bau_stick")
+mesh = SubResource("CylinderMesh_bau_stick")
+
+[node name="Gourd" type="MeshInstance3D" parent="Character/Instruments/DanBau/Stick"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_gourd")
+mesh = SubResource("SphereMesh_gourd")
+
+[node name="String" type="MeshInstance3D" parent="Character/Instruments/DanBau"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_string")
+mesh = SubResource("CylinderMesh_string")
+
+[node name="SaoTruc" type="MeshInstance3D" parent="Character/Instruments"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0, 0.06, 0.0)
+visible = false
+material_override = SubResource("StandardMaterial3D_sao")
+mesh = SubResource("CylinderMesh_sao")
+
+[node name="Hole1" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.2, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Hole2" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.1, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Hole3" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.0, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Hole4" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.1, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Hole5" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.2, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Hole6" type="MeshInstance3D" parent="Character/Instruments/SaoTruc"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.3, 0.031)
+material_override = SubResource("StandardMaterial3D_hole_open")
+mesh = SubResource("CylinderMesh_hole")
+
+[node name="Trong" type="Node3D" parent="Character/Instruments"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 1.1)
+visible = false
+
+[node name="DrumBody" type="MeshInstance3D" parent="Character/Instruments/Trong"]
+material_override = SubResource("StandardMaterial3D_trong")
+mesh = SubResource("CylinderMesh_trong")
+
+[node name="DrumSkin" type="MeshInstance3D" parent="Character/Instruments/Trong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+material_override = SubResource("StandardMaterial3D_trong_skin")
+mesh = SubResource("CylinderMesh_trong_skin")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Header" type="Panel" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="BackButton" type="Button" parent="HUD/Header"]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 190.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_back_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_btn")
+text = "LEAVE"
+
+
+[node name="KeypadToggleBtn" type="Button" parent="HUD/Header"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -45.0
+offset_right = -40.0
+offset_bottom = 45.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_back_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back_btn")
+text = "HIỆN PHÍM"
+
+[node name="Title" type="Label" parent="HUD/Header"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -40.0
+offset_right = 300.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "MÔ PHỎNG NHẠC CỤ 3D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NotePanel" type="Panel" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 220.0
+offset_right = 300.0
+offset_bottom = 450.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_royal_panel")
+
+mouse_filter = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/NotePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+mouse_filter = 2
+[node name="Label" type="Label" parent="HUD/NotePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+text = "DETECTED NOTE"
+horizontal_alignment = 1
+
+[node name="NoteLabel" type="Label" parent="HUD/NotePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_font_sizes/font_size = 80
+text = "---"
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -180.0
+offset_right = 400.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_font_sizes/font_size = 76
+text = "PERFECT!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+mouse_filter = 2
+[node name="StatsPanel" type="Panel" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -250.0
+offset_right = 450.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_royal_panel")
+
+mouse_filter = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/StatsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+mouse_filter = 2
+[node name="AccuracyBox" type="VBoxContainer" parent="HUD/StatsPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="AccuracyTitle" type="Label" parent="HUD/StatsPanel/HBoxContainer/AccuracyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+text = "ACCURACY"
+horizontal_alignment = 1
+
+[node name="AccuracyValue" type="Label" parent="HUD/StatsPanel/HBoxContainer/AccuracyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "100.0%"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="HUD/StatsPanel/HBoxContainer"]
+layout_mode = 2
+
+[node name="ComboBox" type="VBoxContainer" parent="HUD/StatsPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ComboTitle" type="Label" parent="HUD/StatsPanel/HBoxContainer/ComboBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+text = "COMBO"
+horizontal_alignment = 1
+
+[node name="ComboValue" type="Label" parent="HUD/StatsPanel/HBoxContainer/ComboBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -800.0
+offset_right = -50.0
+offset_bottom = -740.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+value = 40.0
+show_percentage = false
+
+mouse_filter = 2
+[node name="ProgressLabel" type="Label" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -850.0
+offset_right = 350.0
+offset_bottom = -800.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+text = "Lesson Progress"
+
+[node name="SimulatorNotice" type="Label" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -720.0
+offset_right = -50.0
+offset_bottom = -640.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1.0, 0.843137, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "Chạm trực tiếp vào nhạc cụ 3D để chơi!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+z_index = 1
+mouse_filter = 2
+
+[node name="TouchHintOverlay" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+z_index = 5
+
+[node name="TouchGuideLabel" type="Label" parent="HUD/TouchHintOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = 80.0
+offset_right = 350.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 28
+text = "👆 Chạm trực tiếp vào nhạc cụ để chơi!"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="SimulatorBoard" type="Panel" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -1000.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_royal_panel")
+
+[node name="DanTranhBoard" type="Control" parent="HUD/SimulatorBoard"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InstrumentImage" type="TextureRect" parent="HUD/SimulatorBoard/DanTranhBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex_dan_tranh")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="StringsContainer" type="HBoxContainer" parent="HUD/SimulatorBoard/DanTranhBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = -60.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="StringC4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringC4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringD4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringD4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringE4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringE4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringF4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringF4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringG4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringG4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringA4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringA4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringB4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringB4"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="StringC5" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+
+[node name="StringVisualLine" type="Panel" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer/StringC5"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+[node name="DanBauBoard" type="Control" parent="HUD/SimulatorBoard"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InstrumentImage" type="TextureRect" parent="HUD/SimulatorBoard/DanBauBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex_dan_bau")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="StringLine" type="Panel" parent="HUD/SimulatorBoard/DanBauBoard"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = 340.0
+offset_right = 8.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
+
+[node name="StickVisual" type="Panel" parent="HUD/SimulatorBoard/DanBauBoard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.0
+offset_top = 40.0
+offset_right = 30.0
+offset_bottom = 240.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_royal_panel")
+
+[node name="StickLabel" type="Label" parent="HUD/SimulatorBoard/DanBauBoard/StickVisual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "CẦN ĐÀN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GourdVisual" type="Panel" parent="HUD/SimulatorBoard/DanBauBoard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 180.0
+offset_right = 70.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jade_seal")
+
+[node name="GourdLabel" type="Label" parent="HUD/SimulatorBoard/DanBauBoard/GourdVisual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "QUẢ BẦU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ZonesContainer" type="VBoxContainer" parent="HUD/SimulatorBoard/DanBauBoard"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = 340.0
+offset_right = 250.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="ZoneC4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneD4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneE4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneF4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneG4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneA4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneB4" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="ZoneC5" type="Button" parent="HUD/SimulatorBoard/DanBauBoard/ZonesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent_string")
+text = ""
+
+[node name="SaoTrucBoard" type="Control" parent="HUD/SimulatorBoard"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InstrumentImage" type="TextureRect" parent="HUD/SimulatorBoard/SaoTrucBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex_sao_truc")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="FluteBody" type="Panel" parent="HUD/SimulatorBoard/SaoTrucBoard"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = 40.0
+offset_right = 100.0
+offset_bottom = -320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_flute_body")
+
+[node name="FluteLabel" type="Label" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HolesContainer" type="VBoxContainer" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Hole1" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="Hole2" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="Hole3" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="Hole4" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="Hole5" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="Hole6" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard/FluteBody/HolesContainer"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_hole_closed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hole_open")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hole_closed")
+
+[node name="BlowBtn" type="Button" parent="HUD/SimulatorBoard/SaoTrucBoard"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -260.0
+offset_right = 180.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_jade_seal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jade_seal")
+text = "THỔI"
+
+[node name="TrongBoard" type="Control" parent="HUD/SimulatorBoard"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InstrumentImage" type="TextureRect" parent="HUD/SimulatorBoard/TrongBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex_trong_chau")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="DrumRim" type="Button" parent="HUD/SimulatorBoard/TrongBoard"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -460.0
+offset_right = 460.0
+offset_bottom = 460.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_drum_rim")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_drum_rim")
+theme_override_styles/focus = SubResource("StyleBoxFlat_drum_rim")
+text = ""
+vertical_alignment = 3
+
+[node name="DrumCenter" type="Button" parent="HUD/SimulatorBoard/TrongBoard/DrumRim"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.207843, 0.0117647, 0.0117647, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_drum_skin")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pad_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_drum_skin")
+text = ""
+
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="input_event" from="Character/CharacterArea" to="." method="_on_character_area_input_event"]
+[connection signal="pressed" from="HUD/Header/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="HUD/Header/KeypadToggleBtn" to="." method="_on_keypad_toggle_pressed"]

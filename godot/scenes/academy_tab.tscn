@@ -1,0 +1,401 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/academy_tab.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/PlayfairDisplay-VariableFont_wght.ttf" id="2"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Bold.ttf" id="3"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Regular.ttf" id="4"]
+[ext_resource type="Texture2D" path="res://images/academy_courtyard_bg.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="hdr"]
+bg_color = Color(0.08, 0.065, 0.055, 0.6)
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.2)
+content_margin_left = 32.0
+content_margin_right = 32.0
+content_margin_top = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.082, 0.059, 0.047, 0.88)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.25)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="prog_bg"]
+bg_color = Color(0.12, 0.09, 0.075, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="prog_fill"]
+bg_color = Color(0.914, 0.757, 0.463, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="pill_red"]
+bg_color = Color(0.561, 0.118, 0.157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[node name="AcademyTab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.063, 0.027, 0.02, 0.7)
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="Panel" parent="Root"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("hdr")
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HeaderTitle" type="Label" parent="Root/Header/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 38
+text = "Học Viện"
+vertical_alignment = 1
+
+[node name="LvBadge" type="Panel" parent="Root/Header/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("pill_red")
+
+[node name="Label" type="Label" parent="Root/Header/HeaderRow/LvBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 19
+text = "Cấp 12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SContent" type="VBoxContainer" parent="Root/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 28
+
+[node name="MarginA" type="MarginContainer" parent="Root/Scroll/SContent"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+[node name="Welcome" type="Label" parent="Root/Scroll/SContent/MarginA"]
+# Spacer margin to prevent overlap
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.9)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 26
+text = "CHÀO MỪNG TRỞ LẠI, NGHỆ SĨ!"
+
+[node name="MarginB" type="MarginContainer" parent="Root/Scroll/SContent"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="ProgCard" type="Panel" parent="Root/Scroll/SContent/MarginB"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="ProgInner" type="VBoxContainer" parent="Root/Scroll/SContent/MarginB/ProgCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = -32.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="ProgRow" type="HBoxContainer" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner"]
+layout_mode = 2
+
+[node name="ProgTitle" type="Label" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner/ProgRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Hành trình Đàn Tranh"
+
+[node name="ProgPct" type="Label" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner/ProgRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "45%"
+
+[node name="BarBG" type="Panel" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/panel = SubResource("prog_bg")
+
+[node name="BarFill" type="Panel" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner/BarBG"]
+layout_mode = 1
+anchor_right = 0.45
+anchor_bottom = 1.0
+grow_horizontal = 1
+grow_vertical = 2
+theme_override_styles/panel = SubResource("prog_fill")
+
+[node name="NextQuest" type="Label" parent="Root/Scroll/SContent/MarginB/ProgCard/ProgInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.6)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 19
+text = "Tiếp theo: Kỹ thuật Rung Đàn Tranh"
+
+[node name="MarginC" type="MarginContainer" parent="Root/Scroll/SContent"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="StatsRow" type="HBoxContainer" parent="Root/Scroll/SContent/MarginC"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="S1" type="Panel" parent="Root/Scroll/SContent/MarginC/StatsRow"]
+custom_minimum_size = Vector2(0, 135)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+
+[node name="Inner" type="VBoxContainer" parent="Root/Scroll/SContent/MarginC/StatsRow/S1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Val" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S1/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 44
+text = "12"
+horizontal_alignment = 1
+
+[node name="Lbl" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S1/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 22
+text = "Bài học"
+horizontal_alignment = 1
+
+[node name="S2" type="Panel" parent="Root/Scroll/SContent/MarginC/StatsRow"]
+custom_minimum_size = Vector2(0, 135)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+
+[node name="Inner" type="VBoxContainer" parent="Root/Scroll/SContent/MarginC/StatsRow/S2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Val" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S2/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 44
+text = "7"
+horizontal_alignment = 1
+
+[node name="Lbl" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S2/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 22
+text = "Streak"
+horizontal_alignment = 1
+
+[node name="S3" type="Panel" parent="Root/Scroll/SContent/MarginC/StatsRow"]
+custom_minimum_size = Vector2(0, 135)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+
+[node name="Inner" type="VBoxContainer" parent="Root/Scroll/SContent/MarginC/StatsRow/S3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Val" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S3/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 44
+text = "3"
+horizontal_alignment = 1
+
+[node name="Lbl" type="Label" parent="Root/Scroll/SContent/MarginC/StatsRow/S3/Inner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 22
+text = "Huy hiệu"
+horizontal_alignment = 1
+
+[node name="MarginD" type="MarginContainer" parent="Root/Scroll/SContent"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+
+[node name="SecTitle" type="Label" parent="Root/Scroll/SContent/MarginD"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 30
+text = "Bài Học Tiếp Theo"
+
+[node name="MarginE" type="MarginContainer" parent="Root/Scroll/SContent"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="LessonCard" type="Panel" parent="Root/Scroll/SContent/MarginE"]
+custom_minimum_size = Vector2(0, 135)
+layout_mode = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="LInner" type="HBoxContainer" parent="Root/Scroll/SContent/MarginE/LessonCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="LIcon" type="Label" parent="Root/Scroll/SContent/MarginE/LessonCard/LInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 48
+pass_through = true
+text = "♫"
+vertical_alignment = 1
+
+[node name="LInfo" type="VBoxContainer" parent="Root/Scroll/SContent/MarginE/LessonCard/LInner"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LName" type="Label" parent="Root/Scroll/SContent/MarginE/LessonCard/LInner/LInfo" error_prevent="null"]
+# Keep robust naming to avoid tree lookup issues
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Bài 5: Kỹ Thuật Rung Đàn Tranh"
+
+[node name="LSub" type="Label" parent="Root/Scroll/SContent/MarginE/LessonCard/LInner/LInfo" error_prevent="null"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.64, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "Chương II • 12 phút"
+
+[node name="LArrow" type="Label" parent="Root/Scroll/SContent/MarginE/LessonCard/LInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 30
+text = ">"
+vertical_alignment = 1
+
+[node name="EndSpacer" type="Control" parent="Root/Scroll/SContent"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2

@@ -1,0 +1,442 @@
+[gd_scene load_steps=10 format=3 uid="uid://soclead00000"]
+
+[ext_resource type="Script" path="res://scripts/social_leaderboard.gd" id="1_soc"]
+[ext_resource type="FontFile" path="res://fonts/PlayfairDisplay-VariableFont_wght.ttf" id="2_fnt"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Bold.ttf" id="3_fnt"]
+[ext_resource type="FontFile" path="res://fonts/Sans_Regular.ttf" id="4_fnt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_toggle"]
+bg_color = Color(0.12, 0.09, 0.075, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.25)
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_toggle_active"]
+bg_color = Color(0.914, 0.757, 0.463, 0.15)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.8)
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_gold"]
+bg_color = Color(0.15, 0.12, 0.09, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_rank"]
+bg_color = Color(0.082, 0.059, 0.047, 0.88)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.914, 0.757, 0.463, 0.15)
+
+[sub_resource type="StyleBoxFlat" id="hdr"]
+bg_color = Color(0.08, 0.065, 0.055, 0.6)
+border_width_bottom = 2
+border_color = Color(0.914, 0.757, 0.463, 0.2)
+content_margin_left = 32.0
+content_margin_right = 32.0
+content_margin_top = 24.0
+content_margin_bottom = 24.0
+
+[node name="SocialTab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_soc")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.063, 0.027, 0.02, 1)
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="Panel" parent="Root"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("hdr")
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HeaderTitle" type="Label" parent="Root/Header/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 20
+text = "Góc Xã Hội"
+vertical_alignment = 1
+
+[node name="TabButtonsRow" type="HBoxContainer" parent="Root"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+alignment = 1
+
+[node name="LeaderboardBtn" type="Button" parent="Root/TabButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_toggle_active")
+text = "BẢNG VÀNG"
+
+[node name="AchievementsBtn" type="Button" parent="Root/TabButtonsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5, 0.45, 0.37, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_toggle")
+text = "HUY HIỆU"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 28
+
+[node name="LeaderboardContent" type="VBoxContainer" parent="Root/ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="PodiumTitle" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.5)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "TOP 3 ĐỆ NHẤT THỦ KHẢO"
+horizontal_alignment = 1
+
+[node name="PodiumCard" type="PanelContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent"]
+custom_minimum_size = Vector2(0, 290)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_gold")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Medal" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 56
+text = "🥇"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 30
+text = "Lê Hoa"
+horizontal_alignment = 1
+
+[node name="Guild" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.45, 0.37, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 18
+text = "PHOENIX GUILD"
+horizontal_alignment = 1
+
+[node name="XP" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/PodiumCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 24
+text = "89,100 XP"
+horizontal_alignment = 1
+
+[node name="List" type="VBoxContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Rank2" type="PanelContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_rank")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank2"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="HBox" type="HBoxContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank2/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Rank" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank2/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.7)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "2"
+
+[node name="Name" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank2/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "Bùi Ngọc"
+vertical_alignment = 1
+
+[node name="XP" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank2/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "82,400 XP"
+vertical_alignment = 1
+
+[node name="Rank3" type="PanelContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_rank")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank3"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="HBox" type="HBoxContainer" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank3/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Rank" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank3/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.7)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "3"
+
+[node name="Name" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank3/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "Nguyễn Minh"
+vertical_alignment = 1
+
+[node name="XP" type="Label" parent="Root/ScrollContainer/VBox/LeaderboardContent/List/Rank3/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 20
+text = "78,900 XP"
+vertical_alignment = 1
+
+[node name="AchievementsContent" type="VBoxContainer" parent="Root/ScrollContainer/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="StreakCard" type="PanelContainer" parent="Root/ScrollContainer/VBox/AchievementsContent"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_gold")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="HBox" type="HBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Fire" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 48
+text = "🔥"
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 25
+text = "Chuỗi 7 Ngày Streak!"
+
+[node name="Desc" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/StreakCard/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 0.6)
+theme_override_fonts/font = ExtResource("4_fnt")
+theme_override_font_sizes/font_size = 18
+text = "Hãy tiếp tục luyện tập đều đặn nhé!"
+
+[node name="BadgeGrid" type="VBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="B1" type="PanelContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_rank")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="HBox" type="HBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Icon" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 38
+text = "🛡️"
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Name" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 25
+text = "Khai Sáng Cổ Nhạc"
+
+[node name="Desc" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B1/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.45, 0.37, 1)
+theme_override_fonts/font = ExtResource("4_fnt")
+theme_override_font_sizes/font_size = 20
+text = "Hoàn thành bài học đầu tiên."
+
+[node name="B2" type="PanelContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_rank")
+
+[node name="Margin" type="MarginContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="HBox" type="HBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Icon" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2_fnt")
+theme_override_font_sizes/font_size = 38
+text = "🎶"
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Name" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.867, 0.839, 1)
+theme_override_fonts/font = ExtResource("3_fnt")
+theme_override_font_sizes/font_size = 25
+text = "Bậc Thầy Đàn Tranh"
+
+[node name="Desc" type="Label" parent="Root/ScrollContainer/VBox/AchievementsContent/BadgeGrid/B2/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.45, 0.37, 1)
+theme_override_fonts/font = ExtResource("4_fnt")
+theme_override_font_sizes/font_size = 20
+text = "Đạt Cấp 10 với Đàn Tranh."
+
+[node name="EndSpacer" type="Control" parent="Root/ScrollContainer/VBox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
