@@ -32,8 +32,9 @@ func switch_tab(idx: int):
 	scene.set_anchors_and_offsets_preset(15)
 	content.add_child(scene)
 	for i in range(btns.size()):
-		if i == idx:
-			btns[i].add_theme_color_override("font_color", Color(0.914, 0.757, 0.463, 1))
-		else:
-			btns[i].add_theme_color_override("font_color", Color(0.68, 0.62, 0.55, 1))
+		var color = Color(0.914, 0.757, 0.463, 1) if i == idx else Color(0.68, 0.62, 0.55, 1)
+		var icon = btns[i].get_node_or_null("VBox/Icon") as Label
+		var label = btns[i].get_node_or_null("VBox/Label") as Label
+		if icon: icon.add_theme_color_override("font_color", color)
+		if label: label.add_theme_color_override("font_color", color)
 

@@ -1,6 +1,7 @@
 [gd_scene load_steps=47 format=3 uid="uid://c3kwf8uxcpx6s"]
 
 [ext_resource type="Script" path="res://scripts/practice_hud_3d.gd" id="1_hud3d"]
+[ext_resource type="PackedScene" path="res://scenes/note_highway.tscn" id="2_highway"]
 [ext_resource type="Texture2D" path="res://assets/instruments/dan_tranh.png" id="tex_dan_tranh"]
 [ext_resource type="Texture2D" path="res://assets/instruments/dan_bau.png" id="tex_dan_bau"]
 [ext_resource type="Texture2D" path="res://assets/instruments/sao_truc.png" id="tex_sao_truc"]
@@ -525,6 +526,12 @@ mesh = SubResource("CylinderMesh_trong_skin")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
+[node name="NoteHighway" parent="HUD" instance=ExtResource("2_highway")]
+offset_top = 180.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 1
+
 [node name="Header" type="Panel" parent="HUD"]
 anchors_preset = 10
 anchor_right = 1.0
@@ -819,7 +826,15 @@ expand_mode = 1
 stretch_mode = 6
 mouse_filter = 2
 
-[node name="StringsContainer" type="HBoxContainer" parent="HUD/SimulatorBoard/DanTranhBoard"]
+[node name="BendZone" type="ColorRect" parent="HUD/SimulatorBoard/DanTranhBoard"]
+layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="StringsContainer" type="Control" parent="HUD/SimulatorBoard/DanTranhBoard"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -834,8 +849,8 @@ theme_override_constants/separation = 35
 alignment = 1
 
 [node name="StringC4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -856,8 +871,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringD4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -878,8 +893,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringE4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -900,8 +915,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringF4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -922,8 +937,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringG4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -944,8 +959,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringA4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -966,8 +981,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringB4" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -988,8 +1003,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_string_line")
 [node name="StringC5" type="Button" parent="HUD/SimulatorBoard/DanTranhBoard/StringsContainer"]
-custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.968627, 0.921569, 0.698039, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_transparent_string")
@@ -1399,3 +1414,5 @@ text = ""
 [connection signal="input_event" from="Character/CharacterArea" to="." method="_on_character_area_input_event"]
 [connection signal="pressed" from="HUD/Header/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="HUD/Header/KeypadToggleBtn" to="." method="_on_keypad_toggle_pressed"]
+
+

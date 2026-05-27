@@ -7,6 +7,7 @@ extends Node3D
 @onready var timing_label = $HUD/FeedbackLabel
 @onready var progress_bar = $HUD/ProgressBar
 @onready var simulator_notice = $HUD/SimulatorNotice
+@onready var note_highway = $HUD/NoteHighway
 
 # 3D Showcase Nodes
 @onready var character = $Character
@@ -25,16 +26,15 @@ extends Node3D
 var audio_streams = {}
 
 # Game State
-var accuracy : float = 100.0
 var total_notes : int = 0
 var hit_notes : int = 0
 var combo : int = 0
 var max_combo : int = 0
-
-# Dan Bau simulator state
+var accuracy : float = 0.0 # 0..100
 var active_db_player: AudioStreamPlayer = null
-var db_bend_angle: float = 0.0
+var active_dt_players: Array = []
 var db_base_pitch: float = 1.0
+var db_bend_angle: float = 0.0
 var last_pluck_string_idx : int = -1
 
 # Animation Tween reference
@@ -125,20 +125,76 @@ func _ready():
 	var hint = get_node_or_null("HUD/TouchHintOverlay")
 	if hint: hint.visible = false
 	
-	# Auto demo sau 0.8s
-	get_tree().create_timer(0.8).timeout.connect(_auto_demo_on_start)
+	# Connect Note Highway signals
+	if note_highway:
+		note_highway.note_hit.connect(_on_highway_note_hit)
+		note_highway.note_missed.connect(trigger_miss)
+		note_highway.song_finished.connect(_on_song_finished)
+		
+		# Auto start song if defined
+		if Global.songs.has(Global.current_song_id):
+			get_tree().create_timer(1.0).timeout.connect(func():
+				timing_label.text = "Sẵn sàng... Bắt đầu!"
+				timing_label.modulate = Color(1, 0.8, 0.2)
+				note_highway.start_song(Global.songs[Global.current_song_id]["notes"])
+			)
+		else:
+			get_tree().create_timer(0.8).timeout.connect(_auto_demo_on_start)
+	else:
+		# Auto demo sau 0.8s
+		get_tree().create_timer(0.8).timeout.connect(_auto_demo_on_start)
+		
+	# Setup Dan Tranh bend zone
+	var bend_zone = get_node_or_null("HUD/SimulatorBoard/DanTranhBoard/BendZone")
+	if bend_zone:
+		bend_zone.gui_input.connect(_on_bend_zone_gui_input)
+
+func _on_bend_zone_gui_input(event):
+	if event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouseMotion or event is InputEventMouseButton:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed) or event is InputEventScreenDrag:
+			var bend_zone = get_node_or_null("HUD/SimulatorBoard/DanTranhBoard/BendZone")
+			var local_y = event.position.y
+			var center_y = bend_zone.size.y / 2.0
+			var offset = (center_y - local_y) / center_y # -1.0 to 1.0
+			var pitch = 1.0 + (offset * 0.15) # Max 15% pitch bend
+			for p in active_dt_players:
+				if is_instance_valid(p): p.pitch_scale = pitch
+		elif (event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed):
+			for p in active_dt_players:
+				if is_instance_valid(p): p.pitch_scale = 1.0
+
+func _on_highway_note_hit(precision: float, note_key: String):
+	var note_vn = note_names_vn.get(note_key, note_key)
+	trigger_hit(note_vn, precision, note_key)
+
+func _on_song_finished():
+	timing_label.text = "HOÀN THÀNH BÀI NHẠC! 🌟"
+	timing_label.modulate = Color(1.0, 0.84, 0.0)
+	var t = create_tween()
+	t.tween_property(timing_label, "scale", Vector2(1.5, 1.5), 0.3).set_trans(Tween.TRANS_BACK)
+	t.tween_property(timing_label, "scale", Vector2(1.0, 1.0), 0.3)
+	
+	# Lên cấp hoặc cộng nhiều kinh nghiệm khi xong bài hát
+	Global.add_xp(50)
 
 # ─── SETUP SIMULATOR FULLSCREEN ─────────────────────────
 func _setup_simulator_fullscreen():
 	var board = get_node_or_null("HUD/SimulatorBoard") as Control
-	if not board: return
-	
-	# Full-screen bên dưới header (120px)
-	board.set_anchors_preset(Control.PRESET_FULL_RECT)
-	board.offset_left = 0
-	board.offset_top = 120
-	board.offset_right = 0
-	board.offset_bottom = 0
+	if board:
+		# Full-screen bên dưới header (120px)
+		board.set_anchors_preset(Control.PRESET_FULL_RECT)
+		board.offset_left = 0
+		board.offset_top = 120
+		board.offset_right = 0
+		board.offset_bottom = 0
+		
+	var nh = get_node_or_null("HUD/NoteHighway") as Control
+	if nh:
+		nh.set_anchors_preset(Control.PRESET_FULL_RECT)
+		nh.offset_left = 0
+		nh.offset_top = 120
+		nh.offset_right = 0
+		nh.offset_bottom = 0
 	
 	# Nền trong suốt để thấy 3D phía sau (giảm opacity xuống để 3D rõ nét hơn)
 	var bg = StyleBoxFlat.new()
@@ -193,104 +249,100 @@ func _layout_dan_tranh(sq_x: float, sq_y: float, sq_size: float):
 	# Hiện ảnh nền chất lượng cao
 	var img = dt_board.get_node_or_null("InstrumentImage") as TextureRect
 	if img:
-		img.visible = true
-		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		img.set_anchors_preset(Control.PRESET_FULL_RECT)
-		img.offset_left = 0; img.offset_top = 0
-		img.offset_right = 0; img.offset_bottom = 0
+		img.visible = false
 	
 	var sc = dt_board.get_node_or_null("StringsContainer") as Control
 	if sc:
-		# Thân đàn Tranh nằm ở giữa. Dây bao phủ khoảng 30% chiều rộng của hình vuông để nằm chuẩn trên thân gỗ.
-		var w = sq_size * 0.30
-		var x = sq_x + (sq_size - w) / 2.0
-		sc.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		sc.position = Vector2(x, sq_y)
-		sc.size = Vector2(w, sq_size)
-		sc.add_theme_constant_override("separation", 0)
+		sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+		sc.anchor_left = 0.0
+		sc.anchor_right = 1.0
+		sc.anchor_top = 0.0
+		sc.anchor_bottom = 1.0
+		sc.offset_left = 0; sc.offset_right = 0
+		sc.offset_top = 0; sc.offset_bottom = 0
 		
-		# Tạo TouchOverlay để vuốt chơi glissando mượt mà (là sibling của StringsContainer)
-		var overlay = dt_board.get_node_or_null("TouchOverlay") as Control
-		if not overlay:
-			overlay = Control.new()
-			overlay.name = "TouchOverlay"
-			overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-			overlay.gui_input.connect(_on_dan_tranh_touch_input)
-			dt_board.add_child(overlay)
-			dt_board.move_child(overlay, dt_board.get_child_count() - 1)
-			
-		overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		overlay.position = Vector2(x, sq_y)
-		overlay.size = Vector2(w, sq_size)
-		
-		# Lấy các nút dây
-		var buttons = []
-		for child in sc.get_children():
-			if child is Button:
-				buttons.append(child)
-				
-		var num_buttons = len(buttons)
-		if num_buttons > 0:
+		# Position each string button exactly on the projected Y-coordinate of the 3D string!
+		var camera = $Camera3D as Camera3D
+		if camera and dan_tranh:
 			var notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]
-			for i in range(num_buttons):
-				var btn = buttons[i]
-				var note = notes[i] if i < len(notes) else "C4"
-				var nc = note_colors.get(note, Color.WHITE)
-				
-				# Hãy để HBoxContainer tự sắp xếp cột, chỉ thiết lập Size Flags
-				btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-				btn.focus_mode = Control.FOCUS_NONE
-				btn.mouse_filter = Control.MOUSE_FILTER_IGNORE # Để overlay bắt sự kiện
-				
-				# Style nút hoàn toàn trong suốt
-				var bs_normal = StyleBoxFlat.new()
-				bs_normal.bg_color = Color(0, 0, 0, 0)
-				btn.add_theme_stylebox_override("normal", bs_normal)
-				btn.add_theme_stylebox_override("focus", bs_normal)
-				btn.add_theme_stylebox_override("hover", bs_normal)
-				btn.add_theme_stylebox_override("pressed", bs_normal)
-				
-				# Vẽ dây đàn dọc chạy từ trên xuống, căn theo tỷ lệ màn hình
-				var line = btn.get_node_or_null("StringVisualLine") as Panel
-				if line:
-					line.anchor_left = 0.5; line.anchor_top = 0.0
-					line.anchor_right = 0.5; line.anchor_bottom = 1.0
+			var y_coords = []
+			
+			for note in notes:
+				var string_node = dan_tranh.get_node_or_null("String" + note) as Node3D
+				if string_node:
+					var screen_pos = camera.unproject_position(string_node.global_position)
+					# Convert to local Y coordinate in DanTranhBoard
+					var local_pos = dt_board.get_global_transform().affine_inverse() * screen_pos
+					y_coords.append(local_pos.y)
+				else:
+					y_coords.append(0.0)
 					
-					var top_offset = sq_size * 0.08
-					var bottom_offset = sq_size * 0.08
-					line.offset_left = -2; line.offset_top = top_offset
-					line.offset_right = 2; line.offset_bottom = -bottom_offset
-					line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					
-					var ls = StyleBoxFlat.new()
-					ls.bg_color = nc
-					ls.corner_radius_top_left = 3; ls.corner_radius_top_right = 3
-					ls.corner_radius_bottom_left = 3; ls.corner_radius_bottom_right = 3
-					ls.shadow_color = Color(nc.r, nc.g, nc.b, 0.5)
-					ls.shadow_size = 4
-					line.add_theme_stylebox_override("panel", ls)
+			# Make sure we have 8 coordinates and they are valid
+			var coords_are_valid = true
+			if y_coords.size() == 8:
+				for i in range(1, 8):
+					if y_coords[i] <= y_coords[i-1]:
+						coords_are_valid = false
+						break
+			else:
+				coords_are_valid = false
 				
-				# Nhãn tên nốt ở phía dưới dây đàn
-				var lbl = btn.get_node_or_null("NoteNameLbl") as Label
-				if not lbl:
-					lbl = Label.new()
-					lbl.name = "NoteNameLbl"
-					lbl.text = note_names_vn.get(note, note)
-					lbl.add_theme_font_size_override("font_size", 24)
-					lbl.add_theme_color_override("font_color", nc)
-					lbl.add_theme_constant_override("shadow_offset_x", 2)
-					lbl.add_theme_constant_override("shadow_offset_y", 2)
-					lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-					lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-					lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-					lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					btn.add_child(lbl)
+			if coords_are_valid:
+				# Calculate non-overlapping boundaries for each button
+				for i in range(8):
+					var note = notes[i]
+					var btn = sc.get_node_or_null("String" + note) as Button
+					if btn:
+						btn.set_anchors_preset(Control.PRESET_FULL_RECT)
+						btn.anchor_left = 0.0
+						btn.anchor_right = 1.0
+						btn.anchor_top = 0.0
+						btn.anchor_bottom = 0.0
+						btn.offset_left = 0
+						btn.offset_right = 0
+						
+						var y_curr = y_coords[i]
+						var top_boundary = 0.0
+						var bottom_boundary = 0.0
+						
+						if i == 0:
+							var diff = y_coords[1] - y_curr
+							top_boundary = y_curr - diff / 2.0
+							bottom_boundary = (y_curr + y_coords[1]) / 2.0
+						elif i == 7:
+							var diff = y_curr - y_coords[6]
+							top_boundary = (y_coords[6] + y_curr) / 2.0
+							bottom_boundary = y_curr + diff / 2.0
+						else:
+							top_boundary = (y_coords[i-1] + y_curr) / 2.0
+							bottom_boundary = (y_curr + y_coords[i+1]) / 2.0
+							
+						btn.offset_top = top_boundary
+						btn.offset_bottom = bottom_boundary
+				
+				# Update NoteHighway custom coordinates!
+				if note_highway:
+					var nh_coords = {}
+					for i in range(8):
+						# NoteHighway is full-rect under HUD (starts at Y=120).
+						# So its local space is identical to DanTranhBoard local space!
+						nh_coords[notes[i]] = y_coords[i]
+					note_highway.custom_y_coords = nh_coords
+			else:
+				# Fallback layout (equally spaced)
+				for i in range(8):
+					var note = notes[i]
+					var btn = sc.get_node_or_null("String" + note) as Button
+					if btn:
+						btn.set_anchors_preset(Control.PRESET_FULL_RECT)
+						btn.anchor_left = 0.0
+						btn.anchor_right = 1.0
+						btn.anchor_top = i / 8.0
+						btn.anchor_bottom = (i + 1) / 8.0
+						btn.offset_left = 0; btn.offset_right = 0
+						btn.offset_top = 0; btn.offset_bottom = 0
 					
-				lbl.anchor_left = 0.0; lbl.anchor_top = 1.0
-				lbl.anchor_right = 1.0; lbl.anchor_bottom = 1.0
-				lbl.offset_left = 0; lbl.offset_top = -120
-				lbl.offset_right = 0; lbl.offset_bottom = -70
+
 
 # ─── ĐÀN TRANH GLISSANDO & TOUCH OVERLAY INTERACTION ────
 func _on_dan_tranh_touch_input(event):
@@ -809,27 +861,15 @@ func _show_floating_note(screen_pos: Vector2, note_key: String):
 	t.chain().tween_property(lbl, "modulate:a", 0.0, 0.45).set_trans(Tween.TRANS_QUAD)
 
 func _flash_screen(color: Color, alpha: float = 0.2):
-	var hud = $HUD
-	var flash = ColorRect.new()
-	flash.color = Color(color.r, color.g, color.b, 0.0)
-	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	flash.z_index = 80
-	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.add_child(flash)
-	var t = create_tween()
-	t.tween_property(flash, "color:a", alpha, 0.06)
-	t.tween_property(flash, "color:a", 0.0, 0.22)
-	t.tween_callback(flash.queue_free)
+	pass # Vô hiệu hóa nhấp nháy màn hình theo yêu cầu của người dùng để tránh rối mắt
 
 func _flash_instrument_light(note_key: String):
 	var light = $LanternLight as OmniLight3D
 	if not light: return
-	var nc = note_colors.get(note_key, Color(1, 0.4, 0.1))
+	# Giữ nguyên màu vàng ấm mặc định của đèn, chỉ nhấp nháy cường độ sáng chứ không đổi màu sắc nhảy múa
 	var t = create_tween()
 	t.tween_property(light, "light_energy", 9.0, 0.04)
-	t.tween_property(light, "light_color", nc, 0.04)
 	t.tween_property(light, "light_energy", 3.0, 0.25)
-	t.tween_property(light, "light_color", Color(1, 0.4, 0.1), 0.25)
 
 func _auto_demo_on_start():
 	if not is_inside_tree(): return
@@ -891,13 +931,51 @@ func setup_instrument_pose():
 	if st_board: st_board.visible = false
 	if tr_board: tr_board.visible = false
 	
+	# Reset NoteHighway for all instruments by default
+	var nh = get_node_or_null("HUD/NoteHighway") as Control
+	if nh:
+		nh.set_anchors_preset(Control.PRESET_FULL_RECT)
+		nh.anchor_top = 0.0
+		nh.anchor_bottom = 1.0
+		nh.offset_top = 120
+		nh.offset_bottom = 0
+
 	var lesson_suffix = " — " + Global.current_lesson_name
 	match Global.current_instrument:
 		"dan_tranh":
 			dan_tranh.visible = true
-			if dt_board: dt_board.visible = true
-			camera.position = Vector3(0.0, 1.1, 1.1)
-			camera.rotation = Vector3(-0.45, 0.0, 0.0)
+			var sim_board = get_node_or_null("HUD/SimulatorBoard")
+			if sim_board: sim_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			
+			if dt_board: 
+				dt_board.visible = true
+				dt_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				var img = dt_board.get_node_or_null("InstrumentImage")
+				if img: img.visible = false # Ẩn hình ảnh 2D dọc để lộ model 3D xoay ngang
+				
+				var sc = dt_board.get_node_or_null("StringsContainer") as Control
+				if sc: sc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				
+
+				
+				# Cập nhật tên nốt lên các dây đàn (nút bấm)
+				var notes_map = {"C4":"Đô (C4)", "D4":"Rê (D4)", "E4":"Mi (E4)", "F4":"Fa (F4)", "G4":"Sol (G4)", "A4":"La (A4)", "B4":"Si (B4)", "C5":"Đô (C5)"}
+				var note_to_key = {"C4":"A", "D4":"S", "E4":"D", "F4":"F", "G4":"G", "A4":"H", "B4":"J", "C5":"K"}
+				for note in notes_map.keys():
+					var btn = dt_board.get_node_or_null("StringsContainer/String" + note) as Button
+					if btn:
+						btn.text = "   " + notes_map[note] + "  [Phím " + note_to_key[note] + "]   "
+						btn.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+						# Bỏ chặn chuột trên Button 2D để thao tác Drag (vuốt dây) rơi xuyên qua tới CharacterArea 3D!
+						btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+						var vline = btn.get_node_or_null("StringVisualLine")
+						if vline: vline.visible = false
+				
+			# Giữ nguyên góc quay ban đầu để dây đàn nằm ngang (trục X)
+			dan_tranh.rotation_degrees = Vector3(0, 0, 0)
+			# Đặt camera nhìn thẳng từ trên xuống ngay phía trên Đàn Tranh (vì đàn nằm ở Y=0.74, Z=0.5)
+			camera.position = Vector3(0.0, 1.1, 0.5)
+			camera.rotation_degrees = Vector3(-90, 0, 0)
 			simulator_notice.text = "ĐÀN TRANH" + lesson_suffix
 		"dan_bau":
 			dan_bau.visible = true
@@ -920,6 +998,8 @@ func setup_instrument_pose():
 			camera.position = Vector3(0.0, 0.85, 0.9)
 			camera.rotation = Vector3(-0.45, 0.0, 0.0)
 			simulator_notice.text = "TRỐNG CHẦU" + lesson_suffix
+			
+	_on_simulator_board_resized()
 
 
 # ─── VIRTUAL KEYPAD ───────────────────────────────────────
@@ -1017,14 +1097,25 @@ func _on_pad_pressed(note_key: String, screen_pos: Vector2 = Vector2(-1, -1)):
 		bt.tween_property(active_btn, "scale", Vector2(1.08, 1.08), 0.05)
 		bt.tween_property(active_btn, "scale", Vector2(1.0, 1.0), 0.09)
 	
-	var nc = note_colors.get(note_key, Color.WHITE)
+	# Sử dụng hiệu ứng sóng tròn màu trắng vàng trung tính thay vì đổi màu liên tục
+	var nc = Color(1.0, 0.9, 0.7, 0.6)
 	_spawn_ripple(use_pos, nc)
-	_show_floating_note(use_pos, note_key)
-	_flash_instrument_light(note_key)
 	
-	if combo >= 5: _flash_screen(nc, 0.07)
-	
-	trigger_hit(note_names_vn.get(note_key, note_key), randf_range(88.0, 100.0), note_key)
+	if note_highway and note_highway.is_playing:
+		var handled = note_highway.handle_input(note_key)
+		if handled:
+			_show_floating_note(use_pos, note_key)
+			_flash_instrument_light(note_key)
+			if combo >= 5: _flash_screen(nc, 0.07)
+			# trigger_hit is called via _on_highway_note_hit
+		else:
+			play_note_audio(note_key)
+			play_instrument_hit_animation(note_key, 50.0)
+	else:
+		_show_floating_note(use_pos, note_key)
+		_flash_instrument_light(note_key)
+		if combo >= 5: _flash_screen(nc, 0.07)
+		trigger_hit(note_names_vn.get(note_key, note_key), randf_range(88.0, 100.0), note_key)
 
 # ─── SÁO TRÚC ────────────────────────────────────────────
 func update_3d_flute_holes_from_ui():
@@ -1084,6 +1175,26 @@ func _input(event):
 			if Global.current_instrument == "sao_truc":
 				_on_blow_btn_pressed()
 
+func _unhandled_input(event):
+	var is_click = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed)
+	var is_drag  = (event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	var is_touch = (event is InputEventScreenTouch and event.pressed)
+	var is_tdrag = event is InputEventScreenDrag
+	
+	if is_click or is_drag or is_touch or is_tdrag:
+		if Global.current_instrument == "dan_tranh":
+			var dt_board = get_node_or_null("HUD/SimulatorBoard/DanTranhBoard")
+			if dt_board and dt_board.visible:
+				var notes_list = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]
+				for i in range(notes_list.size()):
+					var note = notes_list[i]
+					var btn = dt_board.get_node_or_null("StringsContainer/String" + note) as Button
+					if btn and btn.get_global_rect().has_point(event.position):
+						if is_click or is_touch or i != last_pluck_string_idx:
+							last_pluck_string_idx = i
+							_on_pad_pressed(note, event.position)
+						break
+
 # ─── HIT / MISS ──────────────────────────────────────────
 func trigger_hit(note_name: String, precision: float, note_key: String = ""):
 	total_notes += 1; hit_notes += 1; combo += 1
@@ -1119,9 +1230,13 @@ func play_note_audio(note_key: String):
 			active_db_player = p
 			db_base_pitch = 1.0
 			p.pitch_scale = 1.0 + db_bend_angle
+		elif Global.current_instrument == "dan_tranh":
+			active_dt_players.append(p)
+			
 		p.play()
 		p.finished.connect(func():
 			if active_db_player == p: active_db_player = null
+			if Global.current_instrument == "dan_tranh": active_dt_players.erase(p)
 			p.queue_free()
 		)
 
@@ -1144,19 +1259,11 @@ func play_instrument_hit_animation(note_key: String, precision: float):
 		"dan_tranh":
 			var str_node = dan_tranh.get_node_or_null("String" + note_key) as MeshInstance3D
 			if str_node:
-				var pluck_mat = StandardMaterial3D.new()
-				var nc = note_colors.get(note_key, Color.WHITE)
-				pluck_mat.albedo_color = nc
-				pluck_mat.emission_enabled = true
-				pluck_mat.emission = nc
-				pluck_mat.emission_energy_multiplier = 4.5
-				var orig_mat = str_node.material_override
-				str_node.material_override = pluck_mat
+				# Chỉ rung dây đàn vật lý, không thay đổi màu sắc phát sáng của dây đàn
 				action_tween.tween_property(str_node, "position:y", 0.09, 0.03)
 				action_tween.tween_property(str_node, "position:y", 0.03, 0.03)
 				action_tween.tween_property(str_node, "position:y", 0.07, 0.03)
 				action_tween.tween_property(str_node, "position:y", 0.05, 0.05)
-				action_tween.tween_callback(func(): str_node.material_override = orig_mat)
 			action_tween.parallel().tween_property(dan_tranh, "rotation:z", 0.03, 0.04)
 			action_tween.tween_property(dan_tranh, "rotation:z", 0.0, 0.09)
 		
@@ -1231,12 +1338,7 @@ func _on_character_area_input_event(_cam, event, pos_vec, _normal, _shape):
 		
 		match Global.current_instrument:
 			"dan_tranh":
-				var lp = dan_tranh.to_local(pos_vec)
-				var t = clamp((lp.z + 0.15) / 0.3, 0.0, 0.99)
-				var idx = int(t * 8)
-				if is_click or is_touch or idx != last_pluck_string_idx:
-					last_pluck_string_idx = idx
-					clicked_note = notes_list[idx]
+				pass # Handled by _unhandled_input using 2D screen positions for perfect UI alignment
 			"dan_bau":
 				var lp = dan_bau.to_local(pos_vec)
 				var t = clamp((lp.x + 0.5) / 1.0, 0.0, 0.99)

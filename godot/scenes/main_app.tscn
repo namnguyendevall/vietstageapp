@@ -58,39 +58,143 @@ theme_override_constants/separation = 0
 [node name="BtnHome" type="Button" parent="Layout/Nav/NavRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Nav/NavRow/BtnHome"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="Layout/Nav/NavRow/BtnHome/VBox"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 26
-flat = true
-text = "⊞
-Học Viện"
+theme_override_font_sizes/font_size = 38
+text = "⊞"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Layout/Nav/NavRow/BtnHome/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+text = "Học Viện"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
 
 [node name="BtnInstrument" type="Button" parent="Layout/Nav/NavRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Nav/NavRow/BtnInstrument"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="Layout/Nav/NavRow/BtnInstrument/VBox"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 26
-flat = true
-text = "♪
-Nhạc Cụ"
+theme_override_font_sizes/font_size = 38
+text = "♪"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Layout/Nav/NavRow/BtnInstrument/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+text = "Nhạc Cụ"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
 
 [node name="BtnPractice" type="Button" parent="Layout/Nav/NavRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Nav/NavRow/BtnPractice"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="Layout/Nav/NavRow/BtnPractice/VBox"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 26
-flat = true
-text = "◉
-Luyện Tập"
+theme_override_font_sizes/font_size = 38
+text = "◉"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Layout/Nav/NavRow/BtnPractice/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+text = "Luyện Tập"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
 
 [node name="BtnSocial" type="Button" parent="Layout/Nav/NavRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+flat = true
+
+[node name="VBox" type="VBoxContainer" parent="Layout/Nav/NavRow/BtnSocial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="Layout/Nav/NavRow/BtnSocial/VBox"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 26
-flat = true
-text = "🏆
-Xã Hội"
+theme_override_font_sizes/font_size = 38
+text = "🏆"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Layout/Nav/NavRow/BtnSocial/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.62, 0.55, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+text = "Xã Hội"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

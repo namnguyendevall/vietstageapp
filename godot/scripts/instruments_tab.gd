@@ -54,6 +54,16 @@ func _ready():
 	$LeftBtn.pressed.connect(_on_left)
 	$RightBtn.pressed.connect(_on_right)
 	continue_btn.pressed.connect(_on_continue)
+	
+	# Connect side cards click to trigger carousel navigation
+	$CardLeft.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_on_left()
+	)
+	$CardRight.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_on_right()
+	)
 	_update_ui()
 
 func _on_left():
@@ -70,14 +80,36 @@ func _update_ui():
 	name_label.text = data["name"]
 	desc_label.text = data["desc"]
 	prog_label.text = data["mastery"]
-	pill_label.text = data["level"]
+	var is_locked = data["locked"]
+	var display_level = data["level"]
 	
-	if data["locked"]:
+	if not Global.is_logged_in:
+		is_locked = false
+		if data["locked"]:
+			display_level = "MỞ KHÓA TẠM THỜI (GUEST)"
+			
+	pill_label.text = display_level
+	
+	if is_locked:
 		continue_btn.text = "CẦN ĐẠT CẤP ĐỘ ĐỂ MỞ"
 		continue_btn.disabled = true
 	else:
 		continue_btn.text = "> Tiếp Tục Vào Học"
 		continue_btn.disabled = false
+		
+	# Update Left/Right side preview cards
+	var left_idx = (current_idx - 1 + inst_data.size()) % inst_data.size()
+	$CardLeft/TextureRect.texture = load(inst_data[left_idx]["img"])
+	
+	var right_idx = (current_idx + 1) % inst_data.size()
+	$CardRight/TextureRect.texture = load(inst_data[right_idx]["img"])
+	
+	# Pop animation for the center card to feel active and alive
+	var card = $CarouselCard
+	card.pivot_offset = card.size / 2.0
+	card.scale = Vector2(0.97, 0.97)
+	var t = create_tween()
+	t.tween_property(card, "scale", Vector2(1.0, 1.0), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		
 	# Update dots
 	for i in range(dots.size()):

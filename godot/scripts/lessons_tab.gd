@@ -107,18 +107,24 @@ func _ready():
 			var req = les["req_level"]
 			var is_locked = user_level < req
 			
+			if not Global.is_logged_in:
+				is_locked = false
+				
 			if is_locked:
 				status_lbl.text = "🔒 Khóa (Yêu cầu Cấp " + str(req) + ")"
 				btn.text = "KHÓA"
 				btn.disabled = true
 				les_node.modulate = Color(1.0, 1.0, 1.0, 0.45)
 			else:
-				if lesson_idx == 0:
-					status_lbl.text = "★ ★ ★ Đã thông thạo"
-				elif lesson_idx == 1:
-					status_lbl.text = "★ ★ ☆ Cần ôn luyện"
+				if not Global.is_logged_in and user_level < req:
+					status_lbl.text = "⭐ Mở khóa tạm thời (Khách)"
 				else:
-					status_lbl.text = "☆ ☆ ☆ Chưa học"
+					if lesson_idx == 0:
+						status_lbl.text = "★ ★ ★ Đã thông thạo"
+					elif lesson_idx == 1:
+						status_lbl.text = "★ ★ ☆ Cần ôn luyện"
+					else:
+						status_lbl.text = "☆ ☆ ☆ Chưa học"
 				
 				btn.text = "VÀO CHƠI"
 				btn.disabled = false

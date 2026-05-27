@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://inst0000000"]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/instruments_tab.gd" id="1_ins"]
 [ext_resource type="Texture2D" path="res://assets/instruments/dan_tranh.png" id="2_img"]
@@ -111,6 +111,50 @@ theme_override_font_sizes/font_size = 22
 text = "Bắt đầu hành trình truyền thống của bạn."
 horizontal_alignment = 1
 
+[node name="CardLeft" type="PanelContainer" parent="."]
+modulate = Color(1, 1, 1, 0.45)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -240.0
+offset_right = -280.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="TextureRect" type="TextureRect" parent="CardLeft"]
+layout_mode = 2
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CardRight" type="PanelContainer" parent="."]
+modulate = Color(1, 1, 1, 0.45)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 280.0
+offset_top = -240.0
+offset_right = 580.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="TextureRect" type="TextureRect" parent="CardRight"]
+layout_mode = 2
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="CarouselCard" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -118,10 +162,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -355.0
-offset_top = -510.0
-offset_right = 355.0
-offset_bottom = 510.0
+offset_left = -230.0
+offset_top = -375.0
+offset_right = 230.0
+offset_bottom = 375.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
@@ -154,45 +198,45 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -270.0
+offset_left = -230.0
 offset_top = 24.0
 offset_right = -24.0
-offset_bottom = 64.0
+offset_bottom = 60.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
 [node name="Label" type="Label" parent="CarouselCard/VBox/ImageContainer/Pill"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fnt")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 text = "LV. 12 APPRENTICE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InfoMargin" type="MarginContainer" parent="CarouselCard/VBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
 [node name="InfoVBox" type="VBoxContainer" parent="CarouselCard/VBox/InfoMargin"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 12
 
 [node name="Name" type="Label" parent="CarouselCard/VBox/InfoMargin/InfoVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
 theme_override_fonts/font = ExtResource("3_fnt")
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 30
 text = "Đàn Tranh"
 
 [node name="Desc" type="Label" parent="CarouselCard/VBox/InfoMargin/InfoVBox"]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.75, 0.68, 1)
 theme_override_fonts/font = ExtResource("5_fnt")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 16
 text = "Đàn tranh là nhạc cụ dây truyền thống có 16 dây. Âm thanh trong trẻo, réo rắt bay bổng."
 autowrap_mode = 2
 
@@ -200,55 +244,55 @@ autowrap_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
 theme_override_fonts/font = ExtResource("4_fnt")
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 16
 text = "TIẾN TRÌNH: 45%"
 
 [node name="ContinueBtn" type="Button" parent="CarouselCard/VBox/InfoMargin/InfoVBox"]
-custom_minimum_size = Vector2(0, 85)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.94, 0.88, 1)
 theme_override_fonts/font = ExtResource("4_fnt")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
 text = "> Tiếp Tục Vào Học"
 
 [node name="LeftBtn" type="Button" parent="."]
-custom_minimum_size = Vector2(76, 76)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -446.0
-offset_top = -38.0
-offset_right = -370.0
-offset_bottom = 38.0
+offset_left = -340.0
+offset_top = -28.0
+offset_right = -284.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
 theme_override_fonts/font = ExtResource("4_fnt")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("btn_arrow")
 text = "<"
 
 [node name="RightBtn" type="Button" parent="."]
-custom_minimum_size = Vector2(76, 76)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 370.0
-offset_top = -38.0
-offset_right = 446.0
-offset_bottom = 38.0
+offset_left = 284.0
+offset_top = -28.0
+offset_right = 340.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.914, 0.757, 0.463, 1)
 theme_override_fonts/font = ExtResource("4_fnt")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("btn_arrow")
 text = ">"
 

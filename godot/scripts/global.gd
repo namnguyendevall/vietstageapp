@@ -10,8 +10,40 @@ func login(user: String):
 var current_instrument : String = "dan_tranh"
 var current_lesson_name : String = "Bài 1: Cấu Tạo Nhạc Cụ"
 var last_active_tab : int = 0
+var current_song_id : String = "trong_com"
 
-
+# Thư viện bài hát đơn giản cho Note Highway
+var songs = {
+	"trong_com": {
+		"name": "Trống Cơm",
+		"notes": [
+			{"time": 1.0, "note": "C4"},
+			{"time": 1.5, "note": "D4"},
+			{"time": 2.0, "note": "E4"},
+			{"time": 2.5, "note": "G4"},
+			{"time": 3.0, "note": "G4"},
+			{"time": 3.5, "note": "A4"},
+			{"time": 4.0, "note": "G4"},
+			{"time": 4.5, "note": "E4"},
+			{"time": 5.0, "note": "C4"},
+			{"time": 5.5, "note": "D4"},
+			{"time": 6.0, "note": "C4"}
+		]
+	},
+	"ly_cay_bong": {
+		"name": "Lý Cây Bông",
+		"notes": [
+			{"time": 1.0, "note": "C4"},
+			{"time": 1.5, "note": "E4"},
+			{"time": 2.0, "note": "G4"},
+			{"time": 3.0, "note": "A4"},
+			{"time": 3.5, "note": "G4"},
+			{"time": 4.0, "note": "E4"},
+			{"time": 4.5, "note": "C4"},
+			{"time": 5.0, "note": "D4"}
+		]
+	}
+}
 
 # Trạng thái đăng nhập người dùng
 var is_logged_in : bool = false
@@ -189,7 +221,7 @@ func add_xp(amount: int) -> bool:
 	# Upgrade completed lessons/badges based on level-up
 	if leveled_up:
 		game_data["completed_lessons"] = game_data.get("completed_lessons", 0) + 1
-		if current_level > 0 and current_level % 3 == 0:
+		if int(current_level) > 0 and int(current_level) % 3 == 0:
 			game_data["badges"] = game_data.get("badges", 0) + 1
 			
 	# Update active instrument progress
